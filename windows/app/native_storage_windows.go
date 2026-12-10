@@ -268,25 +268,31 @@ func observeNativeStorage(ctx context.Context, between func() error) ([]NativeCo
 func observeNativeStorageTimed(ctx context.Context, between func() error, mark func(string)) (result []NativeConfigurationStorage, resultErr error) {
 	ctx, cancel := context.WithTimeout(ctx, nativeStorageQueryBudget)
 	defer cancel()
-	if mark != nil {
-		mark("storage-first-query")
-	}
-	session, err := startNativeStorageSession(ctx)
-	if err != nil {
-		return nil, err
-	}
-	defer func() {
-		if closeErr := session.close(true); closeErr != nil && resultErr == nil {
-			result = nil
-			resultErr = session.failure()
+	for attempt := 0; attempt < 2; attempt++ {
+		if mark != nil {
+			mark("storage-first-query")
 		}
-	}()
-	return observeNativeStorageWithTiming(ctx, between, session.query, observeNativeNtfsSerial, func(letter string) (uint64, uint64, error) {
-		path, _ := windows.UTF16PtrFromString(letter + `:\`)
-		var available, total uint64
-		err := windows.GetDiskFreeSpaceEx(path, &available, &total, nil)
-		return available, total, err
-	}, mark)
+		session, err := startNativeStorageSession(ctx)
+		if err != nil {
+			if ctx.Err() != nil || attempt == 1 {
+				return nil, err
+			}
+			continue
+		}
+		defer func() {
+			if closeErr := session.close(true); closeErr != nil && resultErr == nil {
+				result = nil
+				resultErr = session.failure()
+			}
+		}()
+		return observeNativeStorageWithTiming(ctx, between, session.query, observeNativeNtfsSerial, func(letter string) (uint64, uint64, error) {
+			path, _ := windows.UTF16PtrFromString(letter + `:\`)
+			var available, total uint64
+			err := windows.GetDiskFreeSpaceEx(path, &available, &total, nil)
+			return available, total, err
+		}, mark)
+	}
+	return nil, ctx.Err()
 }
 
 func observeNativeStorageWith(ctx context.Context, between func() error, query func(context.Context) ([]nativeStorageRow, error), serialRead func(string) (string, error), capacityRead func(string) (uint64, uint64, error)) ([]NativeConfigurationStorage, error) {
