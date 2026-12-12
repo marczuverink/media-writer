@@ -8,4 +8,5 @@ Only completed UTC days count. Every scheduled attempt is retained. Wails, missi
 
 | UTC date | Source / attempt | Verdict | Native artifact | Auto release | Diagnosis / exclusion |
 |---|---|---|---|---|---|
+| 2026-12-12 | [e8e8ee26c6ce / 49036530161:1](https://github.com/marczuverink/media-writer/actions/runs/49036530161) | failure | unproven / — | — | Native semantic proof missing |
 | 2026-12-11 | [e8e8ee26c6ce / 48902293776:1](https://github.com/marczuverink/media-writer/actions/runs/48902293776) | failure | unproven / — | — | Native semantic proof missing |
