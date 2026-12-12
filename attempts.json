@@ -1,0 +1,15 @@
+[
+  {
+    "runId": 48902293776,
+    "runAttempt": 1,
+    "date": "2026-12-11",
+    "startedAt": "2026-12-11T23:59:21Z",
+    "sourceSha": "e8e8ee26c6cea2db735daac87b194ee4c1b83911",
+    "event": "schedule",
+    "verdict": "failure",
+    "runUrl": "https://github.com/marczuverink/media-writer/actions/runs/48902293776",
+    "eligible": false,
+    "reason": "Native semantic proof missing",
+    "autoReleaseTag": null
+  }
+]
