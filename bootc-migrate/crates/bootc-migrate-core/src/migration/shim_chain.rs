@@ -286,7 +286,7 @@ if ! efibootmgr -v 2>/dev/null | grep -i "^Boot$first" | tr 'A-Z' 'a-z' | grep -
     echo "the new system's boot entry is not first; not queuing the key again"
     exit 0
 fi
-if [ -n "$(mokutil --list-new 2>/dev/null)" ]; then
+if mokutil --list-new 2>/dev/null | grep -q '^MokNew:'; then
     echo "the key is queued already"
     exit 0
 fi
@@ -442,6 +442,8 @@ mod tests {
         assert!(at("--test-key") < at("--import"));
         assert!(at("BootOrder") < at("--import"));
         assert!(at("--list-new") < at("--import"));
+        assert!(script.contains("grep -q '^MokNew:'"), "{script}");
+        assert!(!script.contains("[ -n \"$(mokutil --list-new"), "{script}");
         assert!(script.contains("\\efi\\dakota\\shimx64.efi"), "{script}");
         assert!(script.contains("/var/lib/bootc-migrate/secure-boot/dakota-secure-boot.der"));
         assert!(script.contains("-ge 3"));
