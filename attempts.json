@@ -24,5 +24,18 @@
     "eligible": false,
     "reason": "Native semantic proof missing",
     "autoReleaseTag": null
+  },
+  {
+    "runId": 49172201396,
+    "runAttempt": 1,
+    "date": "2026-12-13",
+    "startedAt": "2026-12-13T22:24:30Z",
+    "sourceSha": "e8e8ee26c6cea2db735daac87b194ee4c1b83911",
+    "event": "schedule",
+    "verdict": "failure",
+    "runUrl": "https://github.com/marczuverink/media-writer/actions/runs/49172201396",
+    "eligible": false,
+    "reason": "Native semantic proof missing",
+    "autoReleaseTag": null
   }
 ]
